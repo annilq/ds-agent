@@ -3,8 +3,18 @@ import { Agent } from './agent'
 import readline from 'node:readline'
 
 async function main() {
+  const baseURL = process.env.ANTHROPIC_BASE_URL
+  const apiKey = process.env.ANTHROPIC_API_KEY
+
+  if (!apiKey) {
+    process.stderr.write('1) Anthropic：export ANTHROPIC_API_KEY=sk-ant-xxxx\n')
+    process.stderr.write('2) DeepSeek  ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic && export ANTHROPIC_AUTH_TOKEN=你的DEEPSEEK_API_KEY\n')
+    process.exit(1)
+  }
+
   const client = new Anthropic({
-    apiKey: process.env.ANTHROPIC_API_KEY,
+    ...(baseURL ? { baseURL } : {}),
+    ...(apiKey ? { apiKey } : {}),
   })
 
   const rl = readline.createInterface({
